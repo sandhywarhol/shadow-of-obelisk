@@ -17,13 +17,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'phaser': ['phaser'],
-          'utils': [
-            './utils/ResponsiveUtils',
-            './utils/TouchControls', 
-            './utils/BrowserUtils',
-            './utils/CrossBrowserCompatibility'
-          ]
+          'phaser': ['phaser']
         }
       }
     }

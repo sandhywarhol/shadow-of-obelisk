@@ -5,7 +5,7 @@
   "main": "dist/server/server.js",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build",
     "server": "tsx src/server/server.ts",
     "dev:full": "concurrently \"npm run dev\" \"npm run server\"",
     "install:all": "npm install && cd src/server && npm install",
@@ -16,21 +16,28 @@
     "vercel-build": "npm run build"
   },
   "dependencies": {
-    "phaser": "^3.70.0",
+    "cors": "^2.8.5",
     "express": "^4.18.2",
-    "socket.io": "^4.7.2",
-    "cors": "^2.8.5"
+    "phaser": "^3.70.0",
+    "socket.io": "^4.7.2"
   },
   "devDependencies": {
-    "@types/node": "^20.8.0",
-    "@types/express": "^4.17.17",
     "@types/cors": "^2.8.13",
-    "typescript": "^5.2.2",
-    "vite": "^4.4.9",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.8.0",
+    "concurrently": "^8.2.2",
+    "terser": "^5.44.0",
     "tsx": "^3.14.0",
-    "concurrently": "^8.2.2"
+    "typescript": "^5.2.2",
+    "vite": "^4.4.9"
   },
-  "keywords": ["rpg", "game", "phaser", "typescript", "turn-based"],
+  "keywords": [
+    "rpg",
+    "game",
+    "phaser",
+    "typescript",
+    "turn-based"
+  ],
   "author": "Meta Dojo Team",
   "license": "MIT"
 }

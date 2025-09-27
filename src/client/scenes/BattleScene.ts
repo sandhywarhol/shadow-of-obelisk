@@ -500,8 +500,8 @@ export default class BattleScene extends Phaser.Scene {
       repeat: -1
     })
     
-    // Add screen shake effect
-    this.cameras.main.shake(2000, 0.02)
+    // Add screen shake effect (reduced intensity)
+    this.cameras.main.shake(1000, 0.01)
     
     // Particle effects removed - no more ugly particles
     
@@ -792,8 +792,41 @@ export default class BattleScene extends Phaser.Scene {
   }
 
   private performSpecialAttack() {
-    // Special attack doesn't require energy - always available
+    // Check if special attack is on cooldown
+    if (!this.canUseSkill('special_attack')) {
+      console.log('❌ Special attack is on cooldown!')
+      
+      // Reset action completion flag so buttons work again
+      this.isPlayerActionCompleted = false
+      
+      // Re-enable buttons
+      this.enableButtons()
+      
+      // Show cooldown message
+      this.add.text(this.cameras.main.width / 2, this.cameras.main.height / 2, `Special Attack on cooldown!\n${this.skillCooldowns['special_attack']} turns remaining`, {
+        fontSize: '24px',
+        color: '#ff6600',
+        fontFamily: 'Arial',
+        stroke: '#000000',
+        strokeThickness: 3
+      }).setOrigin(0.5).setDepth(30)
+      
+      // Remove message after 2 seconds
+      this.time.delayedCall(2000, () => {
+        this.children.list.forEach(child => {
+          if (child instanceof Phaser.GameObjects.Text && child.text.includes('Special Attack on cooldown')) {
+            child.destroy()
+          }
+        })
+      })
+      
+      return
+    }
+    
     console.log('🔥 Player performing special attack!')
+    
+    // Set cooldown for special attack (2 turns)
+    this.setSkillCooldown('special_attack', 2)
     
     // Play special attack SFX
     this.playSFX('sfx_special_attack', 0.6)
@@ -861,9 +894,9 @@ export default class BattleScene extends Phaser.Scene {
   }
 
   private performUltimateAttack() {
-    // Check if player has enough MP for ultimate (requires full energy)
-    if (this.player.mp < this.player.maxMp) {
-      console.log('❌ Not enough energy for ultimate attack! Need full energy.')
+    // Check if ultimate attack is on cooldown
+    if (!this.canUseSkill('ultimate_attack')) {
+      console.log('❌ Ultimate attack is on cooldown!')
       
       // Reset action completion flag so buttons work again
       this.isPlayerActionCompleted = false
@@ -878,8 +911,8 @@ export default class BattleScene extends Phaser.Scene {
         })
       }
       
-      // Show message to player
-      this.add.text(this.cameras.main.width / 2, this.cameras.main.height / 2, 'Not enough energy!\nTake damage to gain energy!', {
+      // Show cooldown message
+      this.add.text(this.cameras.main.width / 2, this.cameras.main.height / 2, `Ultimate Attack on cooldown!\n${this.skillCooldowns['ultimate_attack']} turns remaining`, {
         fontSize: '24px',
         color: '#ff0000',
         fontFamily: 'Arial',
@@ -890,7 +923,7 @@ export default class BattleScene extends Phaser.Scene {
       // Remove message after 2 seconds
       this.time.delayedCall(2000, () => {
         this.children.list.forEach(child => {
-          if (child instanceof Phaser.GameObjects.Text && child.text.includes('Not enough energy')) {
+          if (child instanceof Phaser.GameObjects.Text && child.text.includes('Ultimate Attack on cooldown')) {
             child.destroy()
           }
         })
@@ -899,6 +932,9 @@ export default class BattleScene extends Phaser.Scene {
     }
 
     console.log('💥 Player performing ultimate attack with cutscene!');
+    
+    // Set cooldown for ultimate attack (3 turns)
+    this.setSkillCooldown('ultimate_attack', 3)
     
     // Play cutscene ultimate SFX
     this.playSFX('sfx_cutscene_ultimate', 0.8)
@@ -1020,8 +1056,8 @@ export default class BattleScene extends Phaser.Scene {
                            characterSprite.y - 50 - (currentHit * 15), 
                            hitDamage, false)
       
-      // Screen shake for each hit
-      this.cameras.main.shake(100, 0.01)
+      // Screen shake for each hit (reduced intensity)
+      this.cameras.main.shake(50, 0.005)
       
       // Play hit SFX for each hit
       this.playSFX('sfx_basic_attack', 0.3)
@@ -1107,14 +1143,16 @@ export default class BattleScene extends Phaser.Scene {
   private performAutoAction() {
     if (!this.isPlayerTurn || this.isPlayerActionCompleted) return
     
-    // Simple AI: prioritize basic attack, then special skills
+    // Simple AI: prioritize available skills based on cooldown
     let action = 'basic_attack'
     
-    // Ultimate attack requires FULL energy (maxMp), not just 20
-    if (this.player.mp >= this.player.maxMp) {
+    // Check which skills are available
+    if (this.canUseSkill('ultimate_attack')) {
       action = 'ultimate_attack'
-    } else if (this.player.mp >= 10) {
-      action = 'fireball'
+    } else if (this.canUseSkill('special_attack')) {
+      action = 'special_attack'
+    } else {
+      action = 'basic_attack'
     }
     
     console.log(`🤖 Auto Battle: Performing ${action}`)
@@ -1145,6 +1183,10 @@ export default class BattleScene extends Phaser.Scene {
     this.isPlayerTurn = !this.isPlayerTurn
     this.isPlayerActionCompleted = false // Reset action completion flag
     this.currentTurn++
+    
+    // Update cooldowns at the end of each turn
+    this.updateCooldowns()
+    
     console.log(`🔄 Turn ${this.currentTurn} ended. Player turn: ${this.isPlayerTurn}`)
     this.updateStatusBars()
 
@@ -1527,6 +1569,104 @@ export default class BattleScene extends Phaser.Scene {
       playerMpBar.setScale(playerMpPercent, 1)
       playerMpBar.setOrigin(0.5, 0.5)
     }
+    
+    // Update cooldown visual effects
+    this.updateCooldownVisuals()
+  }
+  
+  private updateCooldowns() {
+    // Decrease cooldowns by 1 turn
+    for (const skill in this.skillCooldowns) {
+      if (this.skillCooldowns[skill] > 0) {
+        this.skillCooldowns[skill]--
+        console.log(`⏰ ${skill} cooldown: ${this.skillCooldowns[skill]} turns remaining`)
+      }
+    }
+  }
+  
+  private canUseSkill(skill: string): boolean {
+    return this.skillCooldowns[skill] === 0
+  }
+  
+  private setSkillCooldown(skill: string, turns: number) {
+    this.skillCooldowns[skill] = turns
+    console.log(`⏰ ${skill} cooldown set to ${turns} turns`)
+  }
+  
+  private updateCooldownVisuals() {
+    // Update button visuals based on cooldowns
+    this.actionButtons.forEach((btn, index) => {
+      if (!btn || !btn.active) return
+      
+      let skillName = ''
+      let cooldownTurns = 0
+      
+      // Map button index to skill
+      switch (index) {
+        case 0: // Basic Attack
+          skillName = 'basic_attack'
+          break
+        case 1: // Special Attack
+          skillName = 'special_attack'
+          cooldownTurns = this.skillCooldowns['special_attack']
+          break
+        case 2: // Ultimate Attack
+          skillName = 'ultimate_attack'
+          cooldownTurns = this.skillCooldowns['ultimate_attack']
+          break
+        case 3: // Auto Battle
+          return // No cooldown for auto battle
+        case 4: // Run
+          return // No cooldown for run
+      }
+      
+      if (skillName === 'basic_attack') {
+        // Basic attack is always available
+        btn.setAlpha(1)
+        btn.clearTint()
+        return
+      }
+      
+      if (cooldownTurns > 0) {
+        // Skill is on cooldown
+        btn.setAlpha(0.5)
+        btn.setTint(0x666666) // Gray tint
+        
+        // Add cooldown text
+        const cooldownText = this.add.text(btn.x, btn.y + 30, `${cooldownTurns}`, {
+          fontSize: '16px',
+          color: '#ff0000',
+          fontFamily: 'Arial',
+          stroke: '#ffffff',
+          strokeThickness: 2
+        }).setOrigin(0.5).setDepth(15)
+        
+        // Remove old cooldown text
+        this.children.list.forEach(child => {
+          if (child instanceof Phaser.GameObjects.Text && 
+              child.text === `${cooldownTurns}` && 
+              Math.abs(child.x - btn.x) < 10 && 
+              Math.abs(child.y - (btn.y + 30)) < 10) {
+            child.destroy()
+          }
+        })
+        
+        console.log(`⏰ ${skillName} on cooldown: ${cooldownTurns} turns`)
+      } else {
+        // Skill is available
+        btn.setAlpha(1)
+        btn.clearTint()
+        
+        // Remove any cooldown text
+        this.children.list.forEach(child => {
+          if (child instanceof Phaser.GameObjects.Text && 
+              Math.abs(child.x - btn.x) < 10 && 
+              Math.abs(child.y - (btn.y + 30)) < 10) {
+            child.destroy()
+          }
+        })
+      }
+    })
   }
 
 
