@@ -26,10 +26,10 @@ export default class BootScene extends Phaser.Scene {
     // Create loading screen
     this.createLoadingBar()
     
-    // Start lobby scene after a short delay
+    // Start login scene after a short delay
     this.time.delayedCall(2000, () => {
-      console.log('🔄 [BOOT] Transitioning to LobbyScene...')
-      this.scene.start('LobbyScene')
+      console.log('🔄 [BOOT] Transitioning to LoginScene...')
+      this.scene.start('LoginScene')
     })
   }
 

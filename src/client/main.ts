@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import BootScene from './scenes/BootScene'
+import LoginScene from './scenes/LoginScene'
 import LobbyScene from './scenes/LobbyScene'
 import CharacterCreateScene from './scenes/CharacterCreateScene'
 import BattleScene from './scenes/BattleScene'
@@ -66,6 +67,7 @@ const config: Phaser.Types.Core.GameConfig = {
   },
   scene: [
     BootScene,
+    LoginScene,
     LobbyScene,
     CharacterCreateScene,
     BattleScene

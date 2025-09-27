@@ -351,7 +351,7 @@ export class RoninAnimations {
         // Kembali ke posisi awal setelah knockback
         scene.time.delayedCall(200, () => {
           const roninOriginalX = scene.cameras.main.width * 0.7 // Posisi awal Ronin
-          const roninOriginalY = scene.cameras.main.height / 2 + 50
+          const roninOriginalY = scene.cameras.main.height / 2 + 100
           this.createReturnEffect(scene, sprite, roninOriginalX, roninOriginalY, () => {
             console.log('✅ Ronin returned to position after knockback')
             this.ensureIdleState(sprite)
@@ -414,21 +414,18 @@ export class RoninAnimations {
       onComplete: () => shield.destroy()
     })
     
-    const blockText = scene.add.text(sprite.x, sprite.y - 50, 'BLOCK!', {
-      fontSize: '20px',
-      color: '#00ffff',
-      fontFamily: 'Arial',
-      stroke: '#000000',
-      strokeThickness: 2
-    }).setOrigin(0.5).setDepth(25)
+    const blockImage = scene.add.image(sprite.x, sprite.y - 50, 'block_attack')
+      .setOrigin(0.5)
+      .setDepth(25)
+      .setScale(0.15) // Much smaller scale so it doesn't cover the character
     
     scene.tweens.add({
-      targets: blockText,
-      y: blockText.y - 30,
+      targets: blockImage,
+      y: blockImage.y - 30,
       alpha: 0,
       duration: 1000,
       ease: 'Power2',
-      onComplete: () => blockText.destroy()
+      onComplete: () => blockImage.destroy()
     })
   }
 }
