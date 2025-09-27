@@ -165,6 +165,9 @@ export default class BattleScene extends Phaser.Scene {
     this.isPlayerActionCompleted = false
     this.currentTurn = 1
 
+    // Add resize listener for responsive background
+    this.scale.on('resize', this.handleResize, this)
+
     console.log('✅ Battle scene created successfully!')
     console.log('📁 Audio files status:')
     console.log('🔊 Sound manager type:', this.sound.constructor.name)
@@ -190,16 +193,35 @@ export default class BattleScene extends Phaser.Scene {
     const height = this.cameras.main.height
     
     console.log('🎨 Creating battle background...');
+    console.log(`📐 Screen dimensions: ${width}x${height}`);
     
     // Check if battle background exists
     if (this.textures.exists('battleBackground')) {
       console.log('✅ Battle background texture found');
-      // Create battle background image
-      this.add.image(width / 2, height / 2, 'battleBackground')
+      
+      // Get texture dimensions
+      const texture = this.textures.get('battleBackground')
+      const textureWidth = texture.source[0].width
+      const textureHeight = texture.source[0].height
+      
+      console.log(`📐 Texture dimensions: ${textureWidth}x${textureHeight}`);
+      
+      // Calculate scale to fill screen while maintaining aspect ratio
+      const scaleX = width / textureWidth
+      const scaleY = height / textureHeight
+      const scale = Math.max(scaleX, scaleY) // Use max to ensure full coverage
+      
+      console.log(`📏 Calculated scale: ${scale} (scaleX: ${scaleX}, scaleY: ${scaleY})`);
+      
+      // Create battle background image that fills the entire screen
+      const backgroundImage = this.add.image(width / 2, height / 2, 'battleBackground')
         .setOrigin(0.5)
         .setDepth(0) // Background layer
-        .setScale(1) // Kembali ke ukuran original
-      console.log('✅ Battle background created at center with scale 1');
+        .setScale(scale) // Scale to fill screen
+      
+      console.log(`✅ Battle background created at center with scale ${scale}`);
+      console.log(`🎯 Background position: (${backgroundImage.x}, ${backgroundImage.y})`);
+      console.log(`🎯 Background scale: ${backgroundImage.scaleX}x${backgroundImage.scaleY}`);
     } else {
       console.error('❌ Battle background texture not found!');
       // Fallback to gradient background
@@ -223,8 +245,8 @@ export default class BattleScene extends Phaser.Scene {
 
     // Player status panel removed - no background box
 
-    // Player name with pixel font
-    this.add.text(200, 50, 'SAMURAI', {
+    // Player name with pixel font - posisi sesuai dengan Samurai
+    this.add.text(width * 0.3, 50, 'SAMURAI', {
       fontSize: '18px',
       color: '#4CAF50',
       fontFamily: 'Courier New, monospace',
@@ -233,21 +255,21 @@ export default class BattleScene extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(5)
 
     // Player HP bar with background
-    this.add.rectangle(200, 80, 300, 20, 0x333333, 0.8)
+    this.add.rectangle(width * 0.3, 80, 300, 20, 0x333333, 0.8)
       .setStrokeStyle(3, 0x000000)
       .setDepth(5)
-    this.add.rectangle(200, 80, 300, 20, 0x4CAF50, 0.8).setName('playerHpBar').setDepth(6)
+    this.add.rectangle(width * 0.3, 80, 300, 20, 0x4CAF50, 0.8).setName('playerHpBar').setDepth(6)
 
     // Player MP bar with background
-    this.add.rectangle(200, 100, 300, 20, 0x333333, 0.8)
+    this.add.rectangle(width * 0.3, 100, 300, 20, 0x333333, 0.8)
       .setStrokeStyle(3, 0x000000)
       .setDepth(5)
-    this.add.rectangle(200, 100, 300, 20, 0x2196F3, 0.8).setName('playerMpBar').setDepth(6)
+    this.add.rectangle(width * 0.3, 100, 300, 20, 0x2196F3, 0.8).setName('playerMpBar').setDepth(6)
 
     // Enemy status panel removed - no background box
 
-    // Enemy name with pixel font
-    this.add.text(width - 200, 50, 'RONIN', {
+    // Enemy name with pixel font - posisi sesuai dengan Ronin
+    this.add.text(width * 0.7, 50, 'RONIN', {
       fontSize: '18px',
       color: '#FF5722',
       fontFamily: 'Courier New, monospace',
@@ -256,10 +278,10 @@ export default class BattleScene extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(5)
 
     // Enemy HP bar with background
-    this.add.rectangle(width - 200, 80, 300, 20, 0x333333, 0.8)
+    this.add.rectangle(width * 0.7, 80, 300, 20, 0x333333, 0.8)
       .setStrokeStyle(3, 0x000000)
       .setDepth(5)
-    this.add.rectangle(width - 200, 80, 300, 20, 0xFF0000, 0.8).setName('enemyHpBar').setDepth(6)
+    this.add.rectangle(width * 0.7, 80, 300, 20, 0xFF0000, 0.8).setName('enemyHpBar').setDepth(6)
 
     this.updateStatusBars()
   }
@@ -531,15 +553,15 @@ export default class BattleScene extends Phaser.Scene {
     // Check if textures exist
     if (this.textures.exists('samurai_idle')) {
       console.log('✅ Samurai idle texture found');
-            // Create samurai sprite (player) - menggunakan Sprite untuk animasi
-            const samuraiSprite = this.add.sprite(200, height / 2 + 50, 'samurai_idle')
+            // Create samurai sprite (player) - posisi lebih dekat ke tengah
+            const samuraiSprite = this.add.sprite(width * 0.3, height / 2 + 50, 'samurai_idle')
               .setScale(0.3) // Scale lebih kecil lagi
               .setOrigin(0.5)
               .setDepth(10) // Pastikan di atas layer lain
               .setVisible(true) // Pastikan visible
               .setAlpha(1) // Pastikan tidak transparan
               .setName('samurai') // Set name for easy access
-      console.log('✅ Samurai sprite created at (200, ' + (height/2 + 50) + ') with scale 0.3');
+      console.log('✅ Samurai sprite created at (' + (width * 0.3) + ', ' + (height/2 + 50) + ') with scale 0.3');
       console.log('🎯 Samurai sprite properties:', {
         x: samuraiSprite.x,
         y: samuraiSprite.y,
@@ -555,15 +577,15 @@ export default class BattleScene extends Phaser.Scene {
     
     if (this.textures.exists('idle')) {
       console.log('✅ Ronin idle texture found');
-      // Create ronin sprite - menggunakan Sprite untuk animasi (flipped to face left)
-      const roninSprite = this.add.sprite(width - 200, height / 2 + 50, 'idle')
+      // Create ronin sprite - posisi lebih dekat ke tengah (flipped to face left)
+      const roninSprite = this.add.sprite(width * 0.7, height / 2 + 50, 'idle')
         .setScale(-0.3, 0.3) // Scale lebih kecil + flip horizontal (negative X)
         .setOrigin(0.5)
         .setDepth(10) // Pastikan di atas layer lain
         .setVisible(true) // Pastikan visible
         .setAlpha(1) // Pastikan tidak transparan
         .setName('ronin') // Set name for easy access
-      console.log('✅ Ronin sprite created at (' + (width-200) + ', ' + (height/2 + 50) + ') with scale -0.3, 0.3 (flipped)');
+      console.log('✅ Ronin sprite created at (' + (width * 0.7) + ', ' + (height/2 + 50) + ') with scale -0.3, 0.3 (flipped)');
       console.log('🎯 Ronin sprite properties:', {
         x: roninSprite.x,
         y: roninSprite.y,
@@ -710,9 +732,9 @@ export default class BattleScene extends Phaser.Scene {
     const characterSprite = this.children.getByName('samurai') as Phaser.GameObjects.Sprite
     if (!characterSprite) return
     
-    const originalX = characterSprite.x
-    const originalY = characterSprite.y
-    const targetX = 930 // Jarak yang tepat untuk basic attack
+    const originalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.7 - 50 // Posisi dekat dengan Ronin
     const targetY = this.cameras.main.height / 2 + 50
     
     // Basic attack - no special effects
@@ -774,9 +796,9 @@ export default class BattleScene extends Phaser.Scene {
     const characterSprite = this.children.getByName('samurai') as Phaser.GameObjects.Sprite
     if (!characterSprite) return
     
-    const originalX = characterSprite.x
-    const originalY = characterSprite.y
-    const targetX = 1200 // Behind enemy, posisi yang tepat
+    const originalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.7 + 50 // Behind enemy, posisi yang tepat
     const targetY = this.cameras.main.height / 2 + 50
     
     // Fireball attack - no special effects
@@ -879,9 +901,9 @@ export default class BattleScene extends Phaser.Scene {
     const characterSprite = this.children.getByName('samurai') as Phaser.GameObjects.Sprite
     if (!characterSprite) return
     
-    const originalX = characterSprite.x
-    const originalY = characterSprite.y
-    const targetX = 930 // Ultimate attack, jarak yang tepat untuk combo
+    const originalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.7 - 50 // Ultimate attack, jarak yang tepat untuk combo
     const targetY = this.cameras.main.height / 2 + 50
     
     // Show ultimate cutscene first
@@ -1279,9 +1301,9 @@ export default class BattleScene extends Phaser.Scene {
     const enemySprite = this.children.getByName('ronin') as Phaser.GameObjects.Sprite
     if (!enemySprite) return
     
-    const originalX = enemySprite.x
-    const originalY = enemySprite.y
-    const targetX = 350 // Posisi dekat dengan player
+    const originalX = this.cameras.main.width * 0.7 // Posisi awal Ronin
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.3 + 50 // Posisi dekat dengan player
     const targetY = this.cameras.main.height / 2 + 50
     
     // Teleport ke posisi dekat player
@@ -1306,6 +1328,17 @@ export default class BattleScene extends Phaser.Scene {
         if (playerSprite) {
           this.showDamageNumber(playerSprite.x, playerSprite.y - 50, damage)
         }
+        
+        // Return Samurai to original position after being hit
+        this.time.delayedCall(500, () => {
+          console.log('🔄 Starting Samurai return to original position after being hit')
+          const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+          const samuraiOriginalY = this.cameras.main.height / 2 + 50
+          this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
+            console.log('✅ Samurai returned to position after being hit')
+            this.samuraiAnimations.ensureIdleState(playerSprite)
+          })
+        })
         
         this.updateStatusBars()
         
@@ -1340,9 +1373,9 @@ export default class BattleScene extends Phaser.Scene {
     const enemySprite = this.children.getByName('ronin') as Phaser.GameObjects.Sprite
     if (!enemySprite) return
     
-    const originalX = enemySprite.x
-    const originalY = enemySprite.y
-    const targetX = 350 // Posisi dekat dengan player
+    const originalX = this.cameras.main.width * 0.7 // Posisi awal Ronin
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.3 + 50 // Posisi dekat dengan player
     const targetY = this.cameras.main.height / 2 + 50
     
     // Teleport ke posisi dekat player
@@ -1367,6 +1400,17 @@ export default class BattleScene extends Phaser.Scene {
         if (playerSprite) {
           this.showDamageNumber(playerSprite.x, playerSprite.y - 50, damage)
         }
+        
+        // Return Samurai to original position after being hit
+        this.time.delayedCall(500, () => {
+          console.log('🔄 Starting Samurai return to original position after being hit by skill')
+          const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+          const samuraiOriginalY = this.cameras.main.height / 2 + 50
+          this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
+            console.log('✅ Samurai returned to position after being hit by skill')
+            this.samuraiAnimations.ensureIdleState(playerSprite)
+          })
+        })
         
         this.updateStatusBars()
         
@@ -1732,10 +1776,10 @@ export default class BattleScene extends Phaser.Scene {
   // Method startActionCountdown dihapus karena tidak diperlukan lagi
   // Player sekarang memiliki kontrol penuh tanpa countdown
 
-  private performAttackAnimation(characterSprite: Phaser.GameObjects.Sprite, targetSprite: Phaser.GameObjects.Sprite, isHit: boolean) {
-    const originalX = characterSprite.x
-    const originalY = characterSprite.y
-    const targetX = 930 // Jarak yang tepat untuk basic attack
+  private performAttackAnimation(characterSprite: Phaser.GameObjects.Sprite, _targetSprite: Phaser.GameObjects.Sprite, _isHit: boolean) {
+    const originalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.7 - 50 // Jarak yang tepat untuk basic attack
     const targetY = this.cameras.main.height / 2 + 50
     
     // Move character to attack position
@@ -1790,10 +1834,10 @@ export default class BattleScene extends Phaser.Scene {
     })
   }
 
-  private performEnemyAttackAnimation(enemySprite: Phaser.GameObjects.Sprite, targetSprite: Phaser.GameObjects.Sprite, isHit: boolean) {
-    const originalX = enemySprite.x
-    const originalY = enemySprite.y
-    const targetX = 350 // Posisi dekat dengan player
+  private performEnemyAttackAnimation(enemySprite: Phaser.GameObjects.Sprite, _targetSprite: Phaser.GameObjects.Sprite, _isHit: boolean) {
+    const originalX = this.cameras.main.width * 0.7 // Posisi awal Ronin
+    const originalY = this.cameras.main.height / 2 + 50
+    const targetX = this.cameras.main.width * 0.3 + 50 // Posisi dekat dengan player
     const targetY = this.cameras.main.height / 2 + 50
     
     // Teleport to attack position
@@ -1814,6 +1858,107 @@ export default class BattleScene extends Phaser.Scene {
         this.roninAnimations.createTeleportEffect(this, enemySprite, originalX, originalY)
       })
     })
+  }
+
+  private handleResize(gameSize: Phaser.Structs.Size, _baseSize: Phaser.Structs.Size, _displaySize: Phaser.Structs.Size, _resolution: number) {
+    console.log('🔄 Battle scene resize detected')
+    console.log(`📐 New size: ${gameSize.width}x${gameSize.height}`)
+    
+    // Update camera bounds
+    this.cameras.main.setBounds(0, 0, gameSize.width, gameSize.height)
+    
+    // Find and update background image
+    const backgroundImages = this.children.list.filter(child => 
+      child instanceof Phaser.GameObjects.Image && 
+      child.texture && 
+      child.texture.key === 'battleBackground'
+    ) as Phaser.GameObjects.Image[]
+    
+    if (backgroundImages.length > 0) {
+      const backgroundImage = backgroundImages[0]
+      
+      // Get texture dimensions
+      const texture = this.textures.get('battleBackground')
+      const textureWidth = texture.source[0].width
+      const textureHeight = texture.source[0].height
+      
+      // Calculate new scale to fill screen
+      const scaleX = gameSize.width / textureWidth
+      const scaleY = gameSize.height / textureHeight
+      const scale = Math.max(scaleX, scaleY)
+      
+      // Update background position and scale
+      backgroundImage.setPosition(gameSize.width / 2, gameSize.height / 2)
+      backgroundImage.setScale(scale)
+      
+      console.log(`✅ Background updated: scale ${scale}, position (${backgroundImage.x}, ${backgroundImage.y})`)
+    }
+    
+    // Update UI elements
+    this.updateUIForResize(gameSize.width, gameSize.height)
+    
+    // Update character positions to correct positions
+    this.updateCharacterPositions(gameSize.width, gameSize.height)
+  }
+  
+  private updateUIForResize(width: number, height: number) {
+    // Update action buttons position
+    this.actionButtons.forEach((btn, index) => {
+      if (btn && btn.active) {
+        const buttonSpacing = 100
+        const startX = width / 2 - (this.actionButtons.length - 1) * buttonSpacing / 2
+        btn.setPosition(startX + index * buttonSpacing, height - 80)
+      }
+    })
+    
+    // Update turn indicator position
+    if (this.turnText) {
+      this.turnText.setPosition(width / 2, 150)
+    }
+    if (this.countdownText) {
+      this.countdownText.setPosition(width / 2, 180)
+    }
+    
+    // Update status bars position
+    const playerHpBar = this.children.getByName('playerHpBar') as Phaser.GameObjects.Rectangle
+    const enemyHpBar = this.children.getByName('enemyHpBar') as Phaser.GameObjects.Rectangle
+    const playerMpBar = this.children.getByName('playerMpBar') as Phaser.GameObjects.Rectangle
+    
+    if (playerHpBar) {
+      playerHpBar.setPosition(width * 0.3, 80)
+    }
+    if (enemyHpBar) {
+      enemyHpBar.setPosition(width * 0.7, 80)
+    }
+    if (playerMpBar) {
+      playerMpBar.setPosition(width * 0.3, 100)
+    }
+    
+    console.log(`✅ UI elements updated for new size: ${width}x${height}`)
+  }
+  
+  private updateCharacterPositions(width: number, height: number) {
+    // Update Samurai position
+    const samuraiSprite = this.children.getByName('samurai') as Phaser.GameObjects.Sprite
+    if (samuraiSprite) {
+      samuraiSprite.setPosition(width * 0.3, height / 2 + 50)
+      console.log(`✅ Samurai position updated to (${width * 0.3}, ${height / 2 + 50})`)
+    }
+    
+    // Update Ronin position
+    const roninSprite = this.children.getByName('ronin') as Phaser.GameObjects.Sprite
+    if (roninSprite) {
+      roninSprite.setPosition(width * 0.7, height / 2 + 50)
+      console.log(`✅ Ronin position updated to (${width * 0.7}, ${height / 2 + 50})`)
+    }
+    
+    console.log(`✅ Character positions updated for new size: ${width}x${height}`)
+  }
+
+  destroy() {
+    // Clean up resize listener
+    this.scale.off('resize', this.handleResize, this)
+    console.log('🧹 Battle scene cleanup completed')
   }
 
   private endBattle(playerWon: boolean) {

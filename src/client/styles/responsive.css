@@ -15,8 +15,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -28,15 +28,18 @@ html, body {
 }
 
 #game-container {
-  position: relative;
-  margin: 0 auto;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
   border: none;
   border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
   background: transparent;
-  width: 100%;
-  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -44,7 +47,13 @@ html, body {
 
 canvas {
   display: block;
-  margin: 0 auto;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: -moz-crisp-edges;
   image-rendering: -ms-interpolation-mode: nearest-neighbor;
@@ -61,7 +70,9 @@ canvas {
 @media screen and (max-width: 480px) {
   body {
     padding: 0;
+    margin: 0;
     background: #000;
+    overflow: hidden;
   }
   
   #game-container {
@@ -75,9 +86,9 @@ canvas {
   }
   
   canvas {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: cover;
   }
 }
 
@@ -85,7 +96,9 @@ canvas {
 @media screen and (orientation: landscape) and (max-height: 500px) {
   body {
     padding: 0;
+    margin: 0;
     background: #000;
+    overflow: hidden;
   }
   
   #game-container {
@@ -97,51 +110,81 @@ canvas {
   }
   
   canvas {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: cover;
   }
 }
 
 /* Small tablets */
 @media screen and (min-width: 481px) and (max-width: 768px) {
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
   #game-container {
+    width: 100vw;
+    height: 100vh;
     max-width: 100vw;
     max-height: 100vh;
   }
   
   canvas {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: cover;
   }
 }
 
 /* Large tablets */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
   #game-container {
+    width: 100vw;
+    height: 100vh;
     max-width: 100vw;
     max-height: 100vh;
   }
   
   canvas {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: cover;
   }
 }
 
 /* Desktop */
 @media screen and (min-width: 1025px) {
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
   #game-container {
+    width: 100vw;
+    height: 100vh;
     max-width: 100vw;
     max-height: 100vh;
   }
   
   canvas {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: cover;
   }
 }
 

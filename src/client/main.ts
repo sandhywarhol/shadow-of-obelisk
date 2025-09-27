@@ -41,10 +41,10 @@ const config: Phaser.Types.Core.GameConfig = {
   parent: 'game-container',
   backgroundColor: 'transparent',
   scale: {
-    mode: Phaser.Scale.FIT,
+    mode: Phaser.Scale.RESIZE,
     autoCenter: Phaser.Scale.CENTER_BOTH,
-    width: optimalSize.width,
-    height: optimalSize.height,
+    width: window.innerWidth,
+    height: window.innerHeight,
     min: {
       width: 320,
       height: 240
@@ -53,7 +53,7 @@ const config: Phaser.Types.Core.GameConfig = {
       width: 1920,
       height: 1080
     },
-    zoom: deviceInfo.isMobile ? 1 : 1,
+    zoom: 1,
     fullscreenTarget: 'game-container',
     parent: 'game-container'
   },
@@ -90,6 +90,16 @@ const config: Phaser.Types.Core.GameConfig = {
 
 // Inisialisasi game
 const game = new Phaser.Game(config)
+
+// Force resize game to fill entire screen on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (game && game.scale) {
+      game.scale.resize(window.innerWidth, window.innerHeight)
+      game.scale.refresh()
+    }
+  }, 100)
+})
 
 // Event listeners untuk responsive behavior
 window.addEventListener('resize', () => {
@@ -155,26 +165,21 @@ window.addEventListener('resize', () => {
     setTimeout(() => {
       game.scale.refresh()
       
-      // Adjust scaling untuk fullscreen
-      if (browserUtils.isFullscreen()) {
-        const screenWidth = window.innerWidth
-        const screenHeight = window.innerHeight
-        const aspectRatio = screenWidth / screenHeight
-        const gameAspectRatio = optimalSize.width / optimalSize.height
-        
-        if (aspectRatio > gameAspectRatio) {
-          // Screen lebih lebar, scale berdasarkan height
-          const newHeight = screenHeight
-          const newWidth = newHeight * gameAspectRatio
-          game.scale.resize(newWidth, newHeight)
-        } else {
-          // Screen lebih tinggi, scale berdasarkan width
-          const newWidth = screenWidth
-          const newHeight = newWidth / gameAspectRatio
-          game.scale.resize(newWidth, newHeight)
-        }
-      } else {
-        game.scale.resize(optimalSize.width, optimalSize.height)
+      // Always resize to full screen dimensions
+      const screenWidth = window.innerWidth
+      const screenHeight = window.innerHeight
+      
+      // Resize game to fill entire screen
+      game.scale.resize(screenWidth, screenHeight)
+      
+      // Update game world bounds to match screen
+      if (game.scene && game.scene.scenes) {
+        game.scene.scenes.forEach(scene => {
+          if (scene.cameras && scene.cameras.main) {
+            scene.cameras.main.setBounds(0, 0, screenWidth, screenHeight)
+            scene.cameras.main.setSize(screenWidth, screenHeight)
+          }
+        })
       }
     }, 100)
   }
