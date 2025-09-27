@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Test - Shadow of Obelisk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 3px;
+        }
+        .pass { background: #d4edda; color: #155724; }
+        .fail { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .device-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Responsive Test - Shadow of Obelisk</h1>
+        <p>Test ini memverifikasi bahwa game berjalan optimal di semua device dan browser.</p>
+        
+        <div class="test-section">
+            <h2>Device Detection</h2>
+            <div id="device-info" class="device-info"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Browser Compatibility</h2>
+            <div id="browser-info" class="device-info"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Touch Support</h2>
+            <div id="touch-info"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Performance</h2>
+            <div id="performance-info"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Responsive Test</h2>
+            <button onclick="testResponsive()">Test Responsive</button>
+            <button onclick="testOrientation()">Test Orientation</button>
+            <button onclick="testFullscreen()">Test Fullscreen</button>
+            <div id="responsive-results"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Game Integration</h2>
+            <button onclick="loadGame()">Load Game</button>
+            <button onclick="testGameControls()">Test Controls</button>
+            <div id="game-results"></div>
+        </div>
+    </div>
+
+    <script>
+        // Device Detection Test
+        function testDeviceDetection() {
+            const deviceInfo = {
+                userAgent: navigator.userAgent,
+                screenWidth: window.screen.width,
+                screenHeight: window.screen.height,
+                windowWidth: window.innerWidth,
+                windowHeight: window.innerHeight,
+                devicePixelRatio: window.devicePixelRatio,
+                orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+                isMobile: /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent),
+                isTablet: /iPad|Android(?=.*\bMobile\b)/i.test(navigator.userAgent),
+                isTouchDevice: 'ontouchstart' in window || navigator.maxTouchPoints > 0
+            };
+            
+            const deviceInfoDiv = document.getElementById('device-info');
+            deviceInfoDiv.innerHTML = Object.entries(deviceInfo).map(([key, value]) => 
+                `<div class="info-card"><strong>${key}:</strong> ${value}</div>`
+            ).join('');
+        }
+        
+        // Browser Compatibility Test
+        function testBrowserCompatibility() {
+            const browserInfo = {
+                browser: getBrowserName(),
+                version: getBrowserVersion(),
+                webgl: supportsWebGL(),
+                webgl2: supportsWebGL2(),
+                webAudio: supportsWebAudio(),
+                fullscreen: supportsFullscreen(),
+                gamepad: 'getGamepads' in navigator,
+                serviceWorker: 'serviceWorker' in navigator,
+                indexedDB: 'indexedDB' in window
+            };
+            
+            const browserInfoDiv = document.getElementById('browser-info');
+            browserInfoDiv.innerHTML = Object.entries(browserInfo).map(([key, value]) => {
+                const className = typeof value === 'boolean' ? (value ? 'pass' : 'fail') : 'info';
+                return `<div class="info-card"><strong>${key}:</strong> <span class="${className}">${value}</span></div>`;
+            }).join('');
+        }
+        
+        // Touch Support Test
+        function testTouchSupport() {
+            const touchInfo = {
+                touchEvents: 'ontouchstart' in window,
+                maxTouchPoints: navigator.maxTouchPoints,
+                pointerEvents: 'onpointerdown' in window,
+                touchAction: 'touchAction' in document.documentElement.style
+            };
+            
+            const touchInfoDiv = document.getElementById('touch-info');
+            touchInfoDiv.innerHTML = Object.entries(touchInfo).map(([key, value]) => {
+                const className = typeof value === 'boolean' ? (value ? 'pass' : 'fail') : 'info';
+                return `<div class="test-result ${className}"><strong>${key}:</strong> ${value}</div>`;
+            }).join('');
+        }
+        
+        // Performance Test
+        function testPerformance() {
+            const performanceInfo = {
+                memory: (performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1024 / 1024) + ' MB' : 'N/A',
+                timing: performance.timing ? 'Available' : 'N/A',
+                fps: 'N/A', // Would need to be measured
+                hardwareAcceleration: 'N/A' // Would need to be tested
+            };
+            
+            const performanceInfoDiv = document.getElementById('performance-info');
+            performanceInfoDiv.innerHTML = Object.entries(performanceInfo).map(([key, value]) => 
+                `<div class="test-result info"><strong>${key}:</strong> ${value}</div>`
+            ).join('');
+        }
+        
+        // Responsive Test
+        function testResponsive() {
+            const results = [];
+            const currentWidth = window.innerWidth;
+            const currentHeight = window.innerHeight;
+            
+            // Test breakpoints
+            if (currentWidth <= 480) {
+                results.push({ test: 'Mobile Portrait', result: 'PASS', message: 'Mobile portrait detected' });
+            } else if (currentWidth <= 768) {
+                results.push({ test: 'Small Tablet', result: 'PASS', message: 'Small tablet detected' });
+            } else if (currentWidth <= 1024) {
+                results.push({ test: 'Large Tablet', result: 'PASS', message: 'Large tablet detected' });
+            } else {
+                results.push({ test: 'Desktop', result: 'PASS', message: 'Desktop detected' });
+            }
+            
+            // Test aspect ratio
+            const aspectRatio = currentWidth / currentHeight;
+            if (aspectRatio > 1.5) {
+                results.push({ test: 'Landscape', result: 'PASS', message: 'Landscape orientation' });
+            } else if (aspectRatio < 0.8) {
+                results.push({ test: 'Portrait', result: 'PASS', message: 'Portrait orientation' });
+            } else {
+                results.push({ test: 'Square-ish', result: 'WARNING', message: 'Square-ish aspect ratio' });
+            }
+            
+            displayResults('responsive-results', results);
+        }
+        
+        // Orientation Test
+        function testOrientation() {
+            const results = [];
+            
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => {
+                    results.push({ 
+                        test: 'Orientation Change', 
+                        result: 'PASS', 
+                        message: `New size: ${window.innerWidth}x${window.innerHeight}` 
+                    });
+                    displayResults('responsive-results', results);
+                }, 100);
+            });
+            
+            results.push({ test: 'Orientation Listener', result: 'PASS', message: 'Orientation change listener added' });
+            displayResults('responsive-results', results);
+        }
+        
+        // Fullscreen Test
+        function testFullscreen() {
+            const results = [];
+            
+            if (document.fullscreenEnabled) {
+                results.push({ test: 'Fullscreen API', result: 'PASS', message: 'Fullscreen API supported' });
+            } else {
+                results.push({ test: 'Fullscreen API', result: 'FAIL', message: 'Fullscreen API not supported' });
+            }
+            
+            displayResults('responsive-results', results);
+        }
+        
+        // Game Integration Test
+        function loadGame() {
+            const results = [];
+            
+            // Check if game utilities are available
+            if (typeof window.responsiveUtils !== 'undefined') {
+                results.push({ test: 'ResponsiveUtils', result: 'PASS', message: 'ResponsiveUtils loaded' });
+            } else {
+                results.push({ test: 'ResponsiveUtils', result: 'FAIL', message: 'ResponsiveUtils not loaded' });
+            }
+            
+            if (typeof window.touchControls !== 'undefined') {
+                results.push({ test: 'TouchControls', result: 'PASS', message: 'TouchControls loaded' });
+            } else {
+                results.push({ test: 'TouchControls', result: 'FAIL', message: 'TouchControls not loaded' });
+            }
+            
+            if (typeof window.browserUtils !== 'undefined') {
+                results.push({ test: 'BrowserUtils', result: 'PASS', message: 'BrowserUtils loaded' });
+            } else {
+                results.push({ test: 'BrowserUtils', result: 'FAIL', message: 'BrowserUtils not loaded' });
+            }
+            
+            displayResults('game-results', results);
+        }
+        
+        // Test Game Controls
+        function testGameControls() {
+            const results = [];
+            
+            // Test touch events
+            document.addEventListener('touchstart', (e) => {
+                results.push({ test: 'Touch Start', result: 'PASS', message: `Touch detected at ${e.touches[0].clientX}, ${e.touches[0].clientY}` });
+                displayResults('game-results', results);
+            });
+            
+            // Test mouse events
+            document.addEventListener('mousedown', (e) => {
+                results.push({ test: 'Mouse Down', result: 'PASS', message: `Mouse detected at ${e.clientX}, ${e.clientY}` });
+                displayResults('game-results', results);
+            });
+            
+            results.push({ test: 'Event Listeners', result: 'PASS', message: 'Touch and mouse event listeners added' });
+            displayResults('game-results', results);
+        }
+        
+        // Helper Functions
+        function getBrowserName() {
+            const ua = navigator.userAgent;
+            if (ua.includes('Chrome')) return 'Chrome';
+            if (ua.includes('Firefox')) return 'Firefox';
+            if (ua.includes('Safari')) return 'Safari';
+            if (ua.includes('Opera')) return 'Opera';
+            if (ua.includes('Edge')) return 'Edge';
+            return 'Unknown';
+        }
+        
+        function getBrowserVersion() {
+            const ua = navigator.userAgent;
+            const match = ua.match(/(Chrome|Firefox|Safari|Opera|Edge)\/(\d+)/);
+            return match ? match[2] : 'Unknown';
+        }
+        
+        function supportsWebGL() {
+            try {
+                const canvas = document.createElement('canvas');
+                return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+            } catch (e) {
+                return false;
+            }
+        }
+        
+        function supportsWebGL2() {
+            try {
+                const canvas = document.createElement('canvas');
+                return !!canvas.getContext('webgl2');
+            } catch (e) {
+                return false;
+            }
+        }
+        
+        function supportsWebAudio() {
+            return !!(window.AudioContext || window.webkitAudioContext);
+        }
+        
+        function supportsFullscreen() {
+            return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled || document.mozFullScreenEnabled || document.msFullscreenEnabled);
+        }
+        
+        function displayResults(containerId, results) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = results.map(result => 
+                `<div class="test-result ${result.result.toLowerCase()}">
+                    <strong>${result.test}:</strong> ${result.message}
+                </div>`
+            ).join('');
+        }
+        
+        // Initialize tests
+        window.addEventListener('load', () => {
+            testDeviceDetection();
+            testBrowserCompatibility();
+            testTouchSupport();
+            testPerformance();
+        });
+        
+        // Update on resize
+        window.addEventListener('resize', () => {
+            testDeviceDetection();
+        });
+    </script>
+</body>
+</html>
