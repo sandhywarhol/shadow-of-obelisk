@@ -52,6 +52,12 @@ export default class BattleScene extends Phaser.Scene {
   private isAutoBattle: boolean = false
   private isPlayerActionCompleted: boolean = false
   private isUltimateCutsceneActive: boolean = false
+  
+  // Cooldown system
+  private skillCooldowns: { [key: string]: number } = {
+    'special_attack': 0,
+    'ultimate_attack': 0
+  }
 
   constructor() {
     super({ key: 'BattleScene' })
@@ -1329,14 +1335,33 @@ export default class BattleScene extends Phaser.Scene {
           this.showDamageNumber(playerSprite.x, playerSprite.y - 50, damage)
         }
         
-        // Return Samurai to original position after being hit
-        this.time.delayedCall(500, () => {
-          console.log('🔄 Starting Samurai return to original position after being hit')
-          const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
-          const samuraiOriginalY = this.cameras.main.height / 2 + 50
-          this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
-            console.log('✅ Samurai returned to position after being hit')
-            this.samuraiAnimations.ensureIdleState(playerSprite)
+        // Samurai knockback effect - mundur sedikit ke belakang lalu kembali
+        this.time.delayedCall(300, () => {
+          console.log('🔄 Starting Samurai knockback effect')
+          const currentX = playerSprite.x
+          const currentY = playerSprite.y
+          const knockbackX = currentX - 80 // Mundur 80 pixel ke belakang
+          const knockbackY = currentY
+          
+          // Mundur ke belakang
+          this.tweens.add({
+            targets: playerSprite,
+            x: knockbackX,
+            y: knockbackY,
+            duration: 200,
+            ease: 'Power2.easeOut',
+            onComplete: () => {
+              console.log('🔄 Samurai knocked back, now returning to original position')
+              // Kembali ke posisi awal setelah knockback
+              this.time.delayedCall(200, () => {
+                const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+                const samuraiOriginalY = this.cameras.main.height / 2 + 50
+                this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
+                  console.log('✅ Samurai returned to position after knockback')
+                  this.samuraiAnimations.ensureIdleState(playerSprite)
+                })
+              })
+            }
           })
         })
         
@@ -1401,14 +1426,33 @@ export default class BattleScene extends Phaser.Scene {
           this.showDamageNumber(playerSprite.x, playerSprite.y - 50, damage)
         }
         
-        // Return Samurai to original position after being hit
-        this.time.delayedCall(500, () => {
-          console.log('🔄 Starting Samurai return to original position after being hit by skill')
-          const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
-          const samuraiOriginalY = this.cameras.main.height / 2 + 50
-          this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
-            console.log('✅ Samurai returned to position after being hit by skill')
-            this.samuraiAnimations.ensureIdleState(playerSprite)
+        // Samurai knockback effect - mundur sedikit ke belakang lalu kembali
+        this.time.delayedCall(300, () => {
+          console.log('🔄 Starting Samurai knockback effect from skill')
+          const currentX = playerSprite.x
+          const currentY = playerSprite.y
+          const knockbackX = currentX - 100 // Mundur 100 pixel ke belakang (lebih jauh untuk skill)
+          const knockbackY = currentY
+          
+          // Mundur ke belakang
+          this.tweens.add({
+            targets: playerSprite,
+            x: knockbackX,
+            y: knockbackY,
+            duration: 250,
+            ease: 'Power2.easeOut',
+            onComplete: () => {
+              console.log('🔄 Samurai knocked back by skill, now returning to original position')
+              // Kembali ke posisi awal setelah knockback
+              this.time.delayedCall(250, () => {
+                const samuraiOriginalX = this.cameras.main.width * 0.3 // Posisi awal Samurai
+                const samuraiOriginalY = this.cameras.main.height / 2 + 50
+                this.samuraiAnimations.createReturnEffect(this, playerSprite, samuraiOriginalX, samuraiOriginalY, () => {
+                  console.log('✅ Samurai returned to position after skill knockback')
+                  this.samuraiAnimations.ensureIdleState(playerSprite)
+                })
+              })
+            }
           })
         })
         

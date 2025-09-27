@@ -335,14 +335,28 @@ export class RoninAnimations {
       }
     })
     
+    // Knockback effect - mundur sedikit ke belakang (sama dengan Samurai)
+    const currentX = sprite.x
+    const currentY = sprite.y
+    const knockbackX = currentX + 80 // Mundur 80 pixel ke belakang (sama dengan Samurai)
+    const knockbackY = currentY
+    
     scene.tweens.add({
       targets: sprite,
-      x: sprite.x + 3,
-      duration: 50,
-      yoyo: true,
-      repeat: 3,
+      x: knockbackX,
+      y: knockbackY,
+      duration: 200,
+      ease: 'Power2.easeOut',
       onComplete: () => {
-        sprite.x = scene.cameras.main.width - 200
+        // Kembali ke posisi awal setelah knockback
+        scene.time.delayedCall(200, () => {
+          const roninOriginalX = scene.cameras.main.width * 0.7 // Posisi awal Ronin
+          const roninOriginalY = scene.cameras.main.height / 2 + 50
+          this.createReturnEffect(scene, sprite, roninOriginalX, roninOriginalY, () => {
+            console.log('✅ Ronin returned to position after knockback')
+            this.ensureIdleState(sprite)
+          })
+        })
       }
     })
   }
