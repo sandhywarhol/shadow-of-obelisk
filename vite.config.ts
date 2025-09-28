@@ -3,7 +3,8 @@ import { resolve } from 'path'
 
 export default defineConfig({
   root: 'src/client',
-  base: './',
+  base: '/',
+  publicDir: 'assets',
   build: {
     outDir: '../../dist/client',
     emptyOutDir: true,
@@ -25,7 +26,8 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
-    chunkSizeWarningLimit: 2000
+    chunkSizeWarningLimit: 2000,
+    assetsInlineLimit: 0
   },
   resolve: {
     alias: {
