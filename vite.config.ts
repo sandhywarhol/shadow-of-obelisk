@@ -3,10 +3,11 @@ import { resolve } from 'path'
 
 export default defineConfig({
   root: 'src/client',
+  base: '/',
   build: {
     outDir: '../../dist/client',
     emptyOutDir: true,
-    target: 'es2015', // Support untuk browser lama
+    target: 'es2015',
     minify: 'terser',
     terserOptions: {
       compress: {
@@ -18,9 +19,13 @@ export default defineConfig({
       output: {
         manualChunks: {
           'phaser': ['phaser']
-        }
+        },
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
       }
-    }
+    },
+    chunkSizeWarningLimit: 1000
   },
   resolve: {
     alias: {
@@ -30,10 +35,13 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
-    host: true, // Allow external connections untuk testing di device
+    host: true,
     cors: true
   },
   optimizeDeps: {
     include: ['phaser']
+  },
+  define: {
+    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production')
   }
 })

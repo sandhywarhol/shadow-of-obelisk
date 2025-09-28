@@ -1,0 +1,29 @@
+{
+  "name": "shadow-of-obelisk",
+  "version": "1.0.0",
+  "description": "Web-based 2D turn-based RPG inspired by Ninja Saga",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "vercel-build": "npm run build"
+  },
+  "dependencies": {
+    "phaser": "^3.70.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "typescript": "^5.2.2",
+    "vite": "^4.4.9"
+  },
+  "keywords": [
+    "rpg",
+    "game",
+    "phaser",
+    "typescript",
+    "turn-based"
+  ],
+  "author": "Meta Dojo Team",
+  "license": "MIT"
+}
