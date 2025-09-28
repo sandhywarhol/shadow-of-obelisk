@@ -113,74 +113,74 @@ export default class BattleScene extends Phaser.Scene {
     })
     
     // Load battle background
-    this.load.image('battleBackground', 'assets/map/Map.png');
-    console.log('📁 Loading battle background: assets/map/Map.png');
+    this.load.image('battleBackground', '/assets/map/Map.png');
+    console.log('📁 Loading battle background: /assets/map/Map.png');
     
     // Load character images (Samurai) - sprite baru
-    this.load.image('samurai_idle', 'assets/characters/idle.png');
-    this.load.image('samurai_skill_1', 'assets/characters/samurai skill 1.png');
-    this.load.image('samurai_skill_2', 'assets/characters/samurai skill 2.png');
-    this.load.image('samurai_skill_3', 'assets/characters/samurai skill 3.png');
+    this.load.image('samurai_idle', '/assets/characters/idle.png');
+    this.load.image('samurai_skill_1', '/assets/characters/samurai skill 1.png');
+    this.load.image('samurai_skill_2', '/assets/characters/samurai skill 2.png');
+    this.load.image('samurai_skill_3', '/assets/characters/samurai skill 3.png');
     console.log('📁 Loading samurai sprites: idle.png, samurai skill 1.png, samurai skill 2.png, samurai skill 3.png');
 
     // Load enemy images (Ronin) - sprite baru
-    this.load.image('idle', 'assets/enemies/idle.png');
-    this.load.image('attack1', 'assets/enemies/attack1.png');
-    this.load.image('attack2', 'assets/enemies/attack2.png');
+    this.load.image('idle', '/assets/enemies/idle.png');
+    this.load.image('attack1', '/assets/enemies/attack1.png');
+    this.load.image('attack2', '/assets/enemies/attack2.png');
     console.log('📁 Loading ronin sprites: idle.png, attack1.png, attack2.png');
 
     // Load custom button images
-    this.load.image('button_basic', 'assets/ui/buttons/basic attack button.png');
-    this.load.image('button_special', 'assets/ui/buttons/special attack button.png');
-    this.load.image('button_ultimate', 'assets/ui/buttons/ultimatel attack button.png');
-    this.load.image('button_auto', 'assets/ui/buttons/auto battle button.png');
-    this.load.image('button_run', 'assets/ui/buttons/run button.png');
-    this.load.image('button_manual', 'assets/ui/buttons/manual battle button.png');
-    this.load.image('button_default', 'assets/ui/buttons/button_default.png');
-    this.load.image('button_setting', 'assets/ui/buttons/setting.png');
+    this.load.image('button_basic', '/assets/ui/buttons/basic attack button.png');
+    this.load.image('button_special', '/assets/ui/buttons/special attack button.png');
+    this.load.image('button_ultimate', '/assets/ui/buttons/ultimatel attack button.png');
+    this.load.image('button_auto', '/assets/ui/buttons/auto battle button.png');
+    this.load.image('button_run', '/assets/ui/buttons/run button.png');
+    this.load.image('button_manual', '/assets/ui/buttons/manual battle button.png');
+    this.load.image('button_default', '/assets/ui/buttons/button_default.png');
+    this.load.image('button_setting', '/assets/ui/buttons/setting.png');
     console.log('📁 Loading custom button images');
 
     // Load SFX (Sound Effects) - using your actual files
-    this.load.audio('sfx_basic_attack', 'assets/sfx/basic attack sfx.mp3');
-    this.load.audio('sfx_special_attack', 'assets/sfx/special attack sfx.mp3');
-    this.load.audio('sfx_ultimate_attack', 'assets/sfx/ultimate attack sfx.mp3');
-    this.load.audio('sfx_dodge', 'assets/sfx/dodge attack sfx.mp3');
-    this.load.audio('sfx_block', 'assets/sfx/block attack sfx.mp3');
-    this.load.audio('sfx_cutscene_ultimate', 'assets/sfx/cut scene ultimate sfx.mp3');
-    this.load.audio('sfx_cutscene_special', 'assets/sfx/cut scene special attack.mp3');
+    this.load.audio('sfx_basic_attack', '/assets/sfx/basic attack sfx.mp3');
+    this.load.audio('sfx_special_attack', '/assets/sfx/special attack sfx.mp3');
+    this.load.audio('sfx_ultimate_attack', '/assets/sfx/ultimate attack sfx.mp3');
+    this.load.audio('sfx_dodge', '/assets/sfx/dodge attack sfx.mp3');
+    this.load.audio('sfx_block', '/assets/sfx/block attack sfx.mp3');
+    this.load.audio('sfx_cutscene_ultimate', '/assets/sfx/cut scene ultimate sfx.mp3');
+    this.load.audio('sfx_cutscene_special', '/assets/sfx/cut scene special attack.mp3');
     console.log('🔊 Loading all SFX files from your assets');
 
     // Load Background Music - using your actual file
-    this.load.audio('bgm_battle', 'assets/bgm/japanese-dark-temple-amp-samurai-yokai-287068.mp3');
+    this.load.audio('bgm_battle', '/assets/bgm/japanese-dark-temple-amp-samurai-yokai-287068.mp3');
     console.log('🎵 Loading BGM file from your assets');
 
     // Load cutscene ultimate image
-    this.load.image('cutscene_ultimate', 'assets/characters/cut scene ultimate.png');
-    console.log('🎬 Loading cutscene ultimate image from assets/characters/');
+    this.load.image('cutscene_ultimate', '/assets/characters/cut scene ultimate.png');
+    console.log('🎬 Loading cutscene ultimate image from /assets/characters/');
     
     // Load cutscene special attack image
-    this.load.image('cutscene_special', 'assets/characters/cut scene special attack.png');
-    console.log('🎬 Loading cutscene special attack image from assets/characters/');
+    this.load.image('cutscene_special', '/assets/characters/cut scene special attack.png');
+    console.log('🎬 Loading cutscene special attack image from /assets/characters/');
     
     // Load block attack image
-    this.load.image('block_attack', 'assets/ui/icons/block attack.png');
-    console.log('🛡️ Loading block attack image from assets/ui/icons/');
+    this.load.image('block_attack', '/assets/ui/icons/block attack.png');
+    console.log('🛡️ Loading block attack image from /assets/ui/icons/');
     
     // Load miss attack image
-    this.load.image('miss_attack', 'assets/ui/icons/miss attack.png');
-    console.log('❌ Loading miss attack image from assets/ui/icons/');
+    this.load.image('miss_attack', '/assets/ui/icons/miss attack.png');
+    console.log('❌ Loading miss attack image from /assets/ui/icons/');
     
     // Load triple slash attack image for Ronin special attack
-    this.load.image('triple_slash_attack', 'assets/ui/icons/triple slash attack.png');
-    console.log('⚔️ Loading triple slash attack image from assets/ui/icons/');
+    this.load.image('triple_slash_attack', '/assets/ui/icons/triple slash attack.png');
+    console.log('⚔️ Loading triple slash attack image from /assets/ui/icons/');
     
     // Load ultimate attack image for Samurai ultimate attack
-    this.load.image('ultimate_attack', 'assets/ui/icons/ultimate attack.png');
-    console.log('💥 Loading ultimate attack image from assets/ui/icons/');
+    this.load.image('ultimate_attack', '/assets/ui/icons/ultimate attack.png');
+    console.log('💥 Loading ultimate attack image from /assets/ui/icons/');
     
     // Load special attack image for Samurai special attack
-    this.load.image('special_attack', 'assets/ui/icons/special attack.png');
-    console.log('🔥 Loading special attack image from assets/ui/icons/');
+    this.load.image('special_attack', '/assets/ui/icons/special attack.png');
+    console.log('🔥 Loading special attack image from /assets/ui/icons/');
   }
 
   create() {

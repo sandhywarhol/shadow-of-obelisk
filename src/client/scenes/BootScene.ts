@@ -13,8 +13,8 @@ export default class BootScene extends Phaser.Scene {
     console.log('🚀 [BOOT] Starting game initialization...')
     
     // Load background awal untuk loading screen
-    this.load.image('background_awal', 'assets/map/background awal.png')
-    console.log('📁 Loading background awal: assets/map/background awal.png')
+    this.load.image('background_awal', '/assets/map/background awal.png')
+    console.log('📁 Loading background awal: /assets/map/background awal.png')
   }
 
   create() {

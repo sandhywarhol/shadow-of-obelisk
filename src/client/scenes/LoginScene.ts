@@ -15,11 +15,11 @@ export default class LoginScene extends Phaser.Scene {
 
   preload() {
     // Load assets untuk login scene
-    this.load.image('phantom_wallet_icon', 'assets/ui/icons/phantom wallet.png')
-    this.load.image('setting_button', 'assets/ui/buttons/setting.png')
+    this.load.image('phantom_wallet_icon', '/assets/ui/icons/phantom wallet.png')
+    this.load.image('setting_button', '/assets/ui/buttons/setting.png')
     
     // Load background awal untuk login
-    this.load.image('background_awal', 'assets/map/background awal.png')
+    this.load.image('background_awal', '/assets/map/background awal.png')
     
     console.log('🔐 Loading login assets...')
   }

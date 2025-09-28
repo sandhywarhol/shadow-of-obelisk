@@ -28,18 +28,18 @@ export default class LobbyScene extends Phaser.Scene {
     })
     
     // Load lobby background
-    this.load.image('background_lobby', 'assets/map/background lobby.png')
+    this.load.image('background_lobby', '/assets/map/background lobby.png')
     console.log('🏛️ Loading lobby background')
     
     // Load lobby button assets
-    this.load.image('button_adventure', 'assets/ui/buttons/adventure button.png')
-    this.load.image('button_pvp', 'assets/ui/buttons/PVP button.png')
-    this.load.image('button_shop', 'assets/ui/buttons/shop button.png')
-    this.load.image('button_training', 'assets/ui/buttons/training button.png')
-    this.load.image('button_profile', 'assets/ui/buttons/profile button.png')
-    this.load.image('button_minigame', 'assets/ui/buttons/mini game button.png')
-    this.load.image('button_options', 'assets/ui/buttons/option button.png')
-    this.load.image('button_setting', 'assets/ui/buttons/setting.png')
+    this.load.image('button_adventure', '/assets/ui/buttons/adventure button.png')
+    this.load.image('button_pvp', '/assets/ui/buttons/PVP button.png')
+    this.load.image('button_shop', '/assets/ui/buttons/shop button.png')
+    this.load.image('button_training', '/assets/ui/buttons/training button.png')
+    this.load.image('button_profile', '/assets/ui/buttons/profile button.png')
+    this.load.image('button_minigame', '/assets/ui/buttons/mini game button.png')
+    this.load.image('button_options', '/assets/ui/buttons/option button.png')
+    this.load.image('button_setting', '/assets/ui/buttons/setting.png')
     
     console.log('🎮 Loading lobby button assets')
   }
