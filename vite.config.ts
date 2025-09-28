@@ -3,7 +3,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   root: 'src/client',
-  base: '/',
+  base: './',
   build: {
     outDir: '../../dist/client',
     emptyOutDir: true,
@@ -25,7 +25,7 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
-    chunkSizeWarningLimit: 1000
+    chunkSizeWarningLimit: 2000
   },
   resolve: {
     alias: {
@@ -40,8 +40,5 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['phaser']
-  },
-  define: {
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production')
   }
 })

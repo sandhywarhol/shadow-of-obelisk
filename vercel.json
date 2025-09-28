@@ -4,11 +4,6 @@
   "outputDirectory": "dist/client",
   "installCommand": "npm install",
   "framework": "vite",
-  "functions": {
-    "src/server/server.ts": {
-      "runtime": "nodejs18.x"
-    }
-  },
   "routes": [
     {
       "src": "/assets/(.*)",
@@ -18,10 +13,5 @@
       "src": "/(.*)",
       "dest": "/index.html"
     }
-  ],
-  "build": {
-    "env": {
-      "NODE_ENV": "production"
-    }
-  }
+  ]
 }
