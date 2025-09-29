@@ -4,7 +4,7 @@ import { resolve } from 'path'
 export default defineConfig({
   root: 'src/client',
   base: '/',
-  publicDir: 'assets',
+  publicDir: '../public',
   build: {
     outDir: '../../dist/client',
     emptyOutDir: true,
